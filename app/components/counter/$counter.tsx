@@ -1,4 +1,4 @@
-import { useState } from 'hono/jsx'
+import { signal } from 'hono/jsx/signal'
 import { css } from 'hono/css'
 
 const className = css`
@@ -8,15 +8,15 @@ const className = css`
 `
 
 export default function Counter() {
-  const [count, setCount] = useState(0)
+  const count = signal(0)
 
   return (
     <div>
       <p>{count}</p>
       <div class={className}>
-        <button onClick={() => setCount(count - 1)}>-1</button>
-        <button onClick={() => setCount(0)}>reset</button>
-        <button onClick={() => setCount(count + 1)}>+1</button>
+        <button onClick={() => count.value--}>-1</button>
+        <button onClick={() => count.value = 0}>reset</button>
+        <button onClick={() => count.value++}>+1</button>
       </div>
     </div>
   )

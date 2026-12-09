@@ -1,24 +1,24 @@
 import { apiClient } from "@/utils/apiClient"
-import { useState } from "hono/jsx"
+import { signal } from "hono/jsx/signal"
 
 export default function CallApi(props: { name?: string }) {
-  const [ message, setMessage ] = useState<string>()
-  const [ loading, setLoading ] = useState(false)
+  const message = signal("")
+  const loading = signal(false)
 
   const fetchPost = async () => {
-    setLoading(true)
+    loading.value = true
     const res = await apiClient.greet.$get({ query: { name: props.name } })
     if (res.ok) {
       const json = await res.json()
-      setMessage(json.message)
+      message.value = json.message
     }
-    setLoading(false)
+    loading.value = false
   }
 
   return (
     <>
       <button onClick={fetchPost} disabled={loading}>Fetch</button>
-      <button onClick={() => setMessage("")}>Rest</button>
+      <button onClick={() => message.value = ""}>Rest</button>
       <br/>
       <span>message: {message}</span>
     </>

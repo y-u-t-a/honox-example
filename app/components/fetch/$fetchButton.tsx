@@ -1,36 +1,35 @@
-import { useEffect, useState } from "hono/jsx"
+import { signal, effect } from "hono/jsx/signal"
 
 export default function FetchButton() {
 
-  const [ res, setRes ] = useState<any>()
-  const [ id, setId ] = useState(1)
-  const [ loading, setLoading ] = useState(false)
+  const res = signal<any>(null)
+  const id = signal(1)
+  const loading = signal(false)
 
   const changeId = () => {
-    setId(Math.floor(Math.random() * 99) + 1)
+    id.value = Math.floor(Math.random() * 99) + 1
   }
 
   const fetchPost = async () => {
-    setLoading(true)
-    const response = await fetch(`https://jsonplaceholder.typicode.com/posts/${id}`)
+    loading.value = true
+    const response = await fetch(`https://jsonplaceholder.typicode.com/posts/${id.value}`)
     const data = await response.json()
-    setRes(data)
-    setLoading(false)
+    res.value = data
+    loading.value = false
   }
 
-  useEffect(() => {
-    setRes(undefined)
+  effect(() => {
     fetchPost()
-  }, [id])
+  })
 
   return (
     <>
-      <button onClick={changeId} disabled={loading}>Fetch</button>
+      <button onClick={changeId} disabled={loading.value}>Fetch</button>
       <pre>
         {
-          loading
+          loading.value
             ? "loading..."
-            : JSON.stringify(res, null, 2)
+            : JSON.stringify(res.value, null, 2)
         }
       </pre>
     </>
