@@ -18,7 +18,8 @@
     "@hono/vite-build": "^1.13.0",
     "@hono/vite-dev-server": "^0.26.1",
     "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "typescript": "~6.0.3"
   },
   "devEngines": {
     "runtime": {
