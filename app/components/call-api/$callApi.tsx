@@ -7,10 +7,11 @@ export default function CallApi(props: { name?: string }) {
 
   const fetchPost = async () => {
     setLoading(true)
-    const json = await (
-      await apiClient.greet.$get({ query: { name: props.name } })
-    ).json()
-    setMessage(json.message)
+    const res = await apiClient.greet.$get({ query: { name: props.name } })
+    if (res.ok) {
+      const json = await res.json()
+      setMessage(json.message)
+    }
     setLoading(false)
   }
 
