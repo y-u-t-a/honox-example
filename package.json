@@ -8,17 +8,17 @@
   },
   "private": true,
   "dependencies": {
-    "@hono/zod-validator": "^0.9.0",
-    "hono": "^4.13.5",
-    "honox": "^0.1.61",
-    "vite": "^8.2.2",
-    "zod": "^4.5.4"
+    "@hono/zod-validator": "^0.9.1",
+    "hono": "^5.0.0",
+    "honox": "^0.1.63",
+    "vite": "^8.4.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@hono/vite-build": "^1.11.1",
+    "@hono/vite-build": "^1.13.0",
     "@hono/vite-dev-server": "^0.26.1",
-    "@playwright/test": "^1.62.1",
-    "@types/node": "^26.4.0"
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11"
   },
   "devEngines": {
     "runtime": {
